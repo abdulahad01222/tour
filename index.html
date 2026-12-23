@@ -1,0 +1,1112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ELITE ARENA | PUBG 1V1 Tournament</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+:root{
+    --green:#c5ff38;
+    --dark:#080d09;
+    --panel:#111a13;
+    --border:#2c3d2d;
+    --muted:#a1ada2;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--dark);
+    color:white;
+    font-family:'Poppins',sans-serif;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* NAVBAR */
+
+header{
+    height:80px;
+    padding:0 8%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#0b120d;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-family:'Orbitron',sans-serif;
+    font-size:22px;
+    font-weight:900;
+    color:var(--green);
+}
+
+.logo span{
+    color:white;
+}
+
+nav{
+    display:flex;
+    align-items:center;
+    gap:30px;
+}
+
+nav a{
+    color:#d0d9d1;
+    font-size:12px;
+    font-weight:600;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:var(--green);
+}
+
+.nav-btn{
+    background:var(--green);
+    color:#111!important;
+    padding:12px 20px;
+    border-radius:4px;
+}
+
+/* HERO */
+
+.hero{
+    min-height:680px;
+    padding:100px 8%;
+    display:flex;
+    align-items:center;
+
+    background:
+    linear-gradient(90deg,rgba(3,9,5,.96),rgba(3,9,5,.75),rgba(3,9,5,.3)),
+    url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=2000&q=90');
+
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-content{
+    max-width:750px;
+}
+
+.hero-label{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 17px;
+    border:1px solid #759c38;
+    color:var(--green);
+    background:rgba(197,255,56,.08);
+    font-size:11px;
+    letter-spacing:2px;
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-family:'Orbitron',sans-serif;
+    font-size:clamp(42px,7vw,80px);
+    font-weight:900;
+    line-height:1.2;
+}
+
+.hero h1 span{
+    color:var(--green);
+}
+
+.hero p{
+    max-width:550px;
+    margin-top:22px;
+    color:#c2ccc3;
+    font-size:14px;
+    line-height:1.9;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:32px;
+}
+
+.btn{
+    padding:15px 25px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    border-radius:4px;
+    font-size:12px;
+    font-weight:800;
+    transition:.3s;
+}
+
+.btn-primary{
+    background:var(--green);
+    color:#10150b;
+}
+
+.btn-outline{
+    border:1px solid #8d9b8e;
+    color:white;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    background:#111a13;
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+}
+
+.stat{
+    padding:28px 10px;
+    text-align:center;
+    border-right:1px solid var(--border);
+}
+
+.stat:last-child{
+    border:0;
+}
+
+.stat i{
+    color:var(--green);
+    font-size:23px;
+    margin-bottom:12px;
+}
+
+.stat h3{
+    font-family:'Orbitron',sans-serif;
+    color:var(--green);
+    font-size:19px;
+}
+
+.stat p{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:7px;
+}
+
+/* SECTIONS */
+
+.section{
+    padding:85px 8%;
+}
+
+.heading{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.heading small{
+    color:var(--green);
+    letter-spacing:3px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.heading h2{
+    font-family:'Orbitron',sans-serif;
+    font-size:clamp(25px,4vw,37px);
+    margin-top:13px;
+}
+
+.heading h2 span{
+    color:var(--green);
+}
+
+.heading p{
+    font-size:13px;
+    color:var(--muted);
+    margin-top:12px;
+}
+
+/* PRIZES */
+
+.prize-grid{
+    max-width:950px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.prize-card{
+    background:linear-gradient(145deg,#172219,#0c140e);
+    border:1px solid var(--border);
+    padding:35px 20px;
+    text-align:center;
+    border-radius:9px;
+    transition:.3s;
+}
+
+.prize-card:hover{
+    transform:translateY(-7px);
+    border-color:var(--green);
+    box-shadow:0 10px 30px rgba(197,255,56,.08);
+}
+
+.prize-card i{
+    color:var(--green);
+    font-size:34px;
+    margin-bottom:20px;
+}
+
+.prize-card h3{
+    color:#aeb9af;
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+.prize-card h2{
+    color:var(--green);
+    font-family:'Orbitron',sans-serif;
+    font-size:30px;
+    margin-top:14px;
+}
+
+.prize-card p{
+    color:#829083;
+    font-size:11px;
+    margin-top:9px;
+}
+
+/* MATCH */
+
+.match-section{
+    background:#0d150f;
+}
+
+.match-box{
+    max-width:950px;
+    margin:auto;
+    background:#121c14;
+    border:1px solid var(--border);
+    padding:35px;
+    border-radius:10px;
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:25px;
+}
+
+.player{
+    text-align:center;
+}
+
+.player i{
+    font-size:43px;
+    color:var(--green);
+    margin-bottom:15px;
+}
+
+.player h3{
+    font-family:'Orbitron',sans-serif;
+    font-size:15px;
+}
+
+.player p{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:8px;
+}
+
+.vs{
+    font-family:'Orbitron',sans-serif;
+    font-size:38px;
+    font-weight:900;
+    color:var(--green);
+    text-shadow:0 0 20px rgba(197,255,56,.3);
+}
+
+/* HOW IT WORKS */
+
+.steps{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    max-width:1000px;
+    margin:auto;
+}
+
+.step{
+    background:#111a13;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:27px;
+}
+
+.step-number{
+    font-family:'Orbitron',sans-serif;
+    font-size:30px;
+    color:var(--green);
+}
+
+.step h3{
+    font-size:15px;
+    margin-top:15px;
+}
+
+.step p{
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.8;
+    margin-top:10px;
+}
+
+/* REGISTER */
+
+.register-section{
+    background:#0d150f;
+}
+
+.register-layout{
+    max-width:1000px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:.85fr 1.15fr;
+    gap:35px;
+    align-items:start;
+}
+
+.info-box{
+    padding:35px;
+    background:linear-gradient(145deg,#19251a,#0d150f);
+    border:1px solid var(--border);
+    border-radius:9px;
+    position:sticky;
+    top:100px;
+}
+
+.info-box h2{
+    font-family:'Orbitron',sans-serif;
+    font-size:27px;
+    line-height:1.5;
+}
+
+.info-box h2 span{
+    color:var(--green);
+}
+
+.info-box>p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.9;
+    margin-top:15px;
+}
+
+.info-item{
+    display:flex;
+    gap:13px;
+    align-items:center;
+    margin-top:24px;
+    font-size:12px;
+    color:#d7dfd8;
+}
+
+.info-item i{
+    color:var(--green);
+    font-size:17px;
+}
+
+.notice{
+    margin-top:30px;
+    padding:17px;
+    border-left:3px solid var(--green);
+    background:rgba(197,255,56,.06);
+    color:#bdc8be;
+    font-size:11px;
+    line-height:1.8;
+}
+
+/* FORM */
+
+.form-box{
+    background:#111a13;
+    border:1px solid var(--border);
+    padding:35px;
+    border-radius:9px;
+}
+
+.form-box h2{
+    font-family:'Orbitron',sans-serif;
+    font-size:21px;
+    color:var(--green);
+}
+
+.form-box>p{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:8px;
+    margin-bottom:30px;
+}
+
+.form-group{
+    margin-bottom:22px;
+}
+
+.form-group label{
+    display:block;
+    font-size:12px;
+    font-weight:600;
+    margin-bottom:9px;
+}
+
+.input-wrap{
+    display:flex;
+    align-items:center;
+    background:#0a110c;
+    border:1px solid #354738;
+    border-radius:5px;
+    padding:0 14px;
+    transition:.3s;
+}
+
+.input-wrap:focus-within{
+    border-color:var(--green);
+    box-shadow:0 0 12px rgba(197,255,56,.08);
+}
+
+.input-wrap i{
+    color:var(--green);
+}
+
+.input-wrap input{
+    width:100%;
+    height:51px;
+    padding:0 12px;
+    color:white;
+    background:transparent;
+    border:none;
+    outline:none;
+    font-size:13px;
+}
+
+.input-wrap input::placeholder{
+    color:#718074;
+}
+
+.submit-btn{
+    width:100%;
+    padding:17px;
+    border:0;
+    border-radius:5px;
+    background:var(--green);
+    color:#0c130a;
+    font-family:'Orbitron',sans-serif;
+    font-size:13px;
+    font-weight:900;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.submit-btn:hover{
+    background:white;
+    transform:translateY(-3px);
+    box-shadow:0 5px 20px rgba(197,255,56,.15);
+}
+
+.form-note{
+    text-align:center;
+    color:#849085;
+    font-size:10px;
+    margin-top:15px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#060a07;
+    padding:35px 7%;
+    text-align:center;
+    border-top:1px solid var(--border);
+}
+
+.footer-logo{
+    font-family:'Orbitron',sans-serif;
+    color:var(--green);
+    font-weight:900;
+    font-size:21px;
+}
+
+footer p{
+    color:#819083;
+    font-size:11px;
+    margin-top:12px;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    height:60px;
+    width:60px;
+    background:#25d366;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:50%;
+    color:white;
+    font-size:31px;
+    box-shadow:0 0 20px rgba(37,211,102,.3);
+    z-index:200;
+    transition:.3s;
+}
+
+.whatsapp:hover{
+    transform:scale(1.12);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+
+    .register-layout{
+        grid-template-columns:1fr;
+    }
+
+    .info-box{
+        position:static;
+    }
+
+    .prize-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:600px){
+
+    header{
+        height:auto;
+        padding:18px 5%;
+        flex-wrap:wrap;
+        gap:18px;
+    }
+
+    .logo{
+        font-size:18px;
+    }
+
+    nav{
+        width:100%;
+        justify-content:space-between;
+        gap:8px;
+    }
+
+    nav a{
+        font-size:10px;
+    }
+
+    .nav-btn{
+        padding:9px 12px;
+    }
+
+    .hero{
+        min-height:580px;
+        padding:75px 6%;
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .stat:nth-child(2){
+        border-right:0;
+    }
+
+    .stat:nth-child(1),
+    .stat:nth-child(2){
+        border-bottom:1px solid var(--border);
+    }
+
+    .section{
+        padding:65px 6%;
+    }
+
+    .match-box{
+        padding:25px 10px;
+        gap:10px;
+    }
+
+    .vs{
+        font-size:26px;
+    }
+
+    .player i{
+        font-size:30px;
+    }
+
+    .player h3{
+        font-size:11px;
+    }
+
+    .steps{
+        grid-template-columns:1fr;
+    }
+
+    .register-layout{
+        gap:25px;
+    }
+
+    .form-box{
+        padding:25px 17px;
+    }
+
+    .info-box{
+        padding:25px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+
+    <a href="#home" class="logo">
+        ELITE <span>ARENA</span>
+    </a>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#prizes">PRIZES</a>
+        <a href="#match">MATCH</a>
+        <a href="#register" class="nav-btn">REGISTER</a>
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="hero-label">
+            <i class="fa-solid fa-crosshairs"></i>
+            PUBG MOBILE SOLO CHALLENGE
+        </div>
+
+        <h1>
+            ONE PLAYER.<br>
+            <span>ONE BATTLE.</span><br>
+            ONE WINNER.
+        </h1>
+
+        <p>
+            Welcome to Elite Arena PUBG 1V1 Tournament.
+            Challenge your opponent, show your skills
+            and fight for the ultimate victory.
+            Register now and enter the battlefield!
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#register" class="btn btn-primary">
+                JOIN TOURNAMENT
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="#prizes" class="btn btn-outline">
+                VIEW PRIZES
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section class="stats">
+
+    <div class="stat">
+        <i class="fa-solid fa-user"></i>
+        <h3>1 VS 1</h3>
+        <p>Solo Match</p>
+    </div>
+
+    <div class="stat">
+        <i class="fa-solid fa-ticket"></i>
+        <h3>RS. 200</h3>
+        <p>Entry Fee Per Player</p>
+    </div>
+
+    <div class="stat">
+        <i class="fa-solid fa-trophy"></i>
+        <h3>RS. 1,000</h3>
+        <p>Winning Prize</p>
+    </div>
+
+    <div class="stat">
+        <i class="fa-solid fa-gamepad"></i>
+        <h3>PUBG MOBILE</h3>
+        <p>Gaming Tournament</p>
+    </div>
+
+</section>
+
+
+<!-- PRIZE SECTION -->
+
+<section class="section" id="prizes">
+
+    <div class="heading">
+
+        <small>COMPETE FOR GLORY</small>
+
+        <h2>TOURNAMENT <span>DETAILS</span></h2>
+
+        <p>Everything you need to know before entering the match.</p>
+
+    </div>
+
+    <div class="prize-grid">
+
+        <div class="prize-card">
+            <i class="fa-solid fa-ticket"></i>
+            <h3>ENTRY FEE</h3>
+            <h2>RS. 200</h2>
+            <p>Per Player</p>
+        </div>
+
+        <div class="prize-card">
+            <i class="fa-solid fa-trophy"></i>
+            <h3>WINNING PRIZE</h3>
+            <h2>RS. 1,000</h2>
+            <p>Winner Takes The Prize</p>
+        </div>
+
+        <div class="prize-card">
+            <i class="fa-solid fa-crosshairs"></i>
+            <h3>MATCH TYPE</h3>
+            <h2>1 VS 1</h2>
+            <p>Solo Battle</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MATCH SECTION -->
+
+<section class="section match-section" id="match">
+
+    <div class="heading">
+
+        <small>THE ULTIMATE CHALLENGE</small>
+
+        <h2>ONE ON <span>ONE</span></h2>
+
+        <p>Two players enter. One winner claims the prize.</p>
+
+    </div>
+
+    <div class="match-box">
+
+        <div class="player">
+
+            <i class="fa-solid fa-user-astronaut"></i>
+
+            <h3>PLAYER 01</h3>
+
+            <p>YOUR CHALLENGER</p>
+
+        </div>
+
+        <div class="vs">VS</div>
+
+        <div class="player">
+
+            <i class="fa-solid fa-user-ninja"></i>
+
+            <h3>PLAYER 02</h3>
+
+            <p>YOUR OPPONENT</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW TO JOIN -->
+
+<section class="section">
+
+    <div class="heading">
+
+        <small>GET STARTED</small>
+
+        <h2>HOW TO <span>JOIN</span></h2>
+
+        <p>Three simple steps to enter the tournament.</p>
+
+    </div>
+
+    <div class="steps">
+
+        <div class="step">
+            <div class="step-number">01</div>
+            <h3>Fill Registration</h3>
+            <p>Enter your player name and correct PUBG UID.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">02</div>
+            <h3>Send Details</h3>
+            <p>Click Register and send your registration details through WhatsApp.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">03</div>
+            <h3>Enter The Match</h3>
+            <p>Follow the organizer's confirmation and match instructions.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- REGISTRATION -->
+
+<section class="section register-section" id="register">
+
+    <div class="heading">
+
+        <small>YOUR BATTLE STARTS HERE</small>
+
+        <h2>PLAYER <span>REGISTRATION</span></h2>
+
+        <p>Register yourself for the PUBG 1V1 tournament.</p>
+
+    </div>
+
+    <div class="register-layout">
+
+        <div class="info-box">
+
+            <h2>
+                READY TO<br>
+                <span>FIGHT?</span>
+            </h2>
+
+            <p>
+                Enter the battlefield and challenge
+                another player. Show your skills
+                and become the champion of Elite Arena.
+            </p>
+
+            <div class="info-item">
+                <i class="fa-solid fa-circle-check"></i>
+                One player registration
+            </div>
+
+            <div class="info-item">
+                <i class="fa-solid fa-circle-check"></i>
+                Correct PUBG UID required
+            </div>
+
+            <div class="info-item">
+                <i class="fa-solid fa-circle-check"></i>
+                Entry fee Rs. 200
+            </div>
+
+            <div class="info-item">
+                <i class="fa-solid fa-circle-check"></i>
+                Winning prize Rs. 1,000
+            </div>
+
+            <div class="notice">
+                <i class="fa-solid fa-circle-info"></i>
+                Please enter your correct PUBG
+                details. Your registration will
+                be sent to the tournament organizer
+                through WhatsApp.
+            </div>
+
+        </div>
+
+
+        <!-- REGISTRATION FORM -->
+
+        <div class="form-box">
+
+            <h2>JOIN THE TOURNAMENT</h2>
+
+            <p>ENTER YOUR PLAYER DETAILS BELOW</p>
+
+            <form id="registrationForm">
+
+                <div class="form-group">
+
+                    <label>PLAYER NAME</label>
+
+                    <div class="input-wrap">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <input
+                        type="text"
+                        id="playerName"
+                        placeholder="Enter your player name"
+                        required>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>PUBG UID</label>
+
+                    <div class="input-wrap">
+
+                        <i class="fa-solid fa-gamepad"></i>
+
+                        <input
+                        type="text"
+                        id="pubgUid"
+                        placeholder="Enter your PUBG UID"
+                        required>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="submit-btn">
+
+                    <i class="fa-brands fa-whatsapp"></i>
+                    REGISTER NOW
+
+                </button>
+
+                <p class="form-note">
+                    Your details will open directly in WhatsApp.
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">
+        ELITE ARENA
+    </div>
+
+    <p>PUBG MOBILE 1V1 TOURNAMENT</p>
+
+    <p>© 2026 ELITE ARENA. ALL RIGHTS RESERVED.</p>
+
+</footer>
+
+
+<!-- WHATSAPP ICON: APNA NUMBER YAHAN LAGAYEN -->
+
+<a href="https://wa.me/923330948666"
+class="whatsapp"
+target="_blank"
+aria-label="Contact on WhatsApp">
+
+    <i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+document.getElementById("registrationForm")
+.addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    let name = document.getElementById("playerName").value.trim();
+
+    let uid = document.getElementById("pubgUid").value.trim();
+
+    // APNA WHATSAPP NUMBER YAHAN LAGAYEN
+    // Country code ke saath, + ke baghair
+
+    let whatsappNumber = "923330948666";
+
+    let message =
+
+    "🔥 ELITE ARENA PUBG 1V1 TOURNAMENT 🔥\n\n" +
+
+    "🎮 NEW PLAYER REGISTRATION\n\n" +
+
+    "👤 Player Name: " + name + "\n" +
+
+    "🆔 PUBG UID: " + uid + "\n\n" +
+
+    "⚔️ Match Type: 1 VS 1\n" +
+
+    "🎟 Entry Fee: Rs. 200\n" +
+
+    "🏆 Winning Prize: Rs. 1,000\n\n" +
+
+    "I want to join the PUBG 1V1 Tournament!";
+
+    let url =
+    "https://wa.me/923330948666" +
+    whatsappNumber +
+    "?text=" +
+    encodeURIComponent(message);
+
+    window.open(url,"_blank");
+
+});
+
+</script>
+
+</body>
+</html>
